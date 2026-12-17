@@ -1,14 +1,14 @@
 package com.campus.shop.model;
 
 public class Product {
-    String code;
-    String name;
-    double price;
-    int stock;
-    String category;
+    private final String code;
+    private String name;
+    private double price;
+    private int stock;
+    private String category;
 
-    static int totalProducts = 0;
-    int id;
+    private static int totalProducts = 0;
+    private final int id;
 
     public static final double VAT = 0.07;
     public static final int LOW_STOCK = 5;
@@ -50,12 +50,55 @@ public class Product {
         if (stock > MAX_STOCK) stock = MAX_STOCK;
     }
 
+    public static Product cheaper(Product a, Product b) {
+        if (b.price < a.price) return b;
+        return a;
+    }
+
+    // Getters & Setters //
+    // Getters
+    public String getCode() {
+        return code;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
     public static int getTotalProducts() {
         return totalProducts;
     }
 
-    public static Product cheaper(Product a, Product b) {
-        if (b.price < a.price) return b;
-        return a;
+    public int getId() {
+        return id;
+    }
+
+    // Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 }
