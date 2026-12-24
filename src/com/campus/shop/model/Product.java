@@ -16,10 +16,10 @@ public class Product {
 
     public Product(String code, String name, double price, int stock, String category) {
         this.code = code;
-        this.name = name;
-        this.price = price;
-        this.stock = stock;
-        this.category = category;
+        setName(name);
+        setPrice(price);
+        restock(stock);
+        setCategory(category);
         totalProducts++;
         this.id = totalProducts;
     }
@@ -44,10 +44,15 @@ public class Product {
         return stock < LOW_STOCK;
     }
 
-    void restock(int amount) {
+    public boolean sell(int quantity) {
+        if (quantity <= 0 || quantity > stock) return false;
+        stock -= quantity;
+        return true;
+    }
+
+    public void restock(int amount) {
         if (amount <= 0) return;
-        stock = stock + amount;
-        if (stock > MAX_STOCK) stock = MAX_STOCK;
+        stock += Math.min(amount, MAX_STOCK - stock);
     }
 
     public static Product cheaper(Product a, Product b) {
@@ -87,18 +92,20 @@ public class Product {
 
     // Setters
     public void setName(String name) {
-        this.name = name;
+        if (name != null && !name.isEmpty()) {
+            this.name = name;
+        }
     }
 
     public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public void setStock(int stock) {
-        this.stock = stock;
+        if (price > 0 && price <= 100000) {
+            this.price = price;
+        }
     }
 
     public void setCategory(String category) {
-        this.category = category;
+        if (category != null) {
+            this.category = category;
+        }
     }
 }
