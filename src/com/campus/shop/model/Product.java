@@ -98,7 +98,7 @@ public class Product {
     }
 
     public void setPrice(double price) {
-        if (price > 0 && price <= 100000) {
+        if (PriceChecker.isValidPrice(price)) {
             this.price = price;
         }
     }
